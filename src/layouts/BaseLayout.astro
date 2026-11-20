@@ -4,6 +4,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "../styles/globals.css";
 import "../styles/prose.css";
 import "../styles/mermaid.css";
+import "../styles/image-zoom.css";
 import { config } from "virtual:nimbus/config";
 import { getCollectionLlmsUrl, getVersionStatus } from "@cloudflare/nimbus-docs";
 import AgentDirective from "@/components/AgentDirective.astro";
@@ -120,6 +121,10 @@ const llmsUrl = Astro.site
 
     <script>
       import "../scripts/mermaid";
+    </script>
+
+    <script>
+      import "../scripts/image-zoom";
     </script>
   </body>
 </html>

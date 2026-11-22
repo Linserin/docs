@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import { Button } from "../../components/ui/button";
+import "../../styles/mermaid-playground.css";
+---
+
+<BaseLayout
+  title="Mermaid Playground"
+  description="Edit and Preview Mermaid."
+>
+  <div class="flex min-h-screen flex-col">
+    <Header showSidebar={false} />
+
+    <main id="main-content" class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 lg:px-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1
+            class="text-foreground leading-tight"
+            style="font-size: var(--nb-h1-size); font-weight: var(--nb-h1-weight); letter-spacing: var(--nb-h1-tracking);"
+          >
+            Mermaid Playground
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <Button id="mp-share" variant="secondary" size="sm" icon="ph:link">
+            Copy Link
+          </Button>
+          <Button id="mp-export-svg" variant="secondary" size="sm" icon="ph:file-svg">
+            Output as SVG
+          </Button>
+          <Button id="mp-export-png" variant="secondary" size="sm" icon="ph:image">
+            Output as PNG
+          </Button>
+        </div>
+      </div>
+
+      <div class="mp-grid mt-6">
+        <section class="mp-panel" aria-labelledby="mp-editor-title">
+          <div class="mp-panel-header">
+            <h2 id="mp-editor-title">Source Code</h2>
+            <span id="mp-status" class="mp-status" data-state="idle"></span>
+          </div>
+          <textarea
+            id="mp-source"
+            class="mp-editor"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            aria-label="Mermaid Source Code"
+          ></textarea>
+        </section>
+
+        <section class="mp-panel" aria-labelledby="mp-preview-title">
+          <div class="mp-panel-header">
+            <h2 id="mp-preview-title">Preview</h2>
+            <button id="mp-reset" type="button" class="mp-reset">
+              RESET
+            </button>
+          </div>
+          <div class="mp-preview-wrap">
+            <div id="mermaid-preview" class="mp-preview" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="mp-toast" class="mp-toast" role="status" aria-live="polite"></div>
+</BaseLayout>
+
+<script>
+  import "../../scripts/mermaid-playground";
+</script>

@@ -20,6 +20,7 @@ func main() {
     logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
         Level: slog.LevelDebug, // Level 为 Debug
     }))
+    slog.SetDefault(logger)
 
     logger.Debug("DEBUG LOG")
     logger.Info("INFO LOG")
